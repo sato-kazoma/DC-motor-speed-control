@@ -1,0 +1,9 @@
+# MATLAB and Simulink temporary files
+*.slx.autosave
+*.asv
+*.m~
+*.slxc
+
+# MATLAB cache and generated folders
+slprj/
+codegen/

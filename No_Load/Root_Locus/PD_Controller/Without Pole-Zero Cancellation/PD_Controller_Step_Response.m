@@ -77,16 +77,16 @@ disp('Closed-loop Poles'); disp(Poles);
 Zeros=zero(T);
 disp('Closed-loop Zeros'); disp(Zeros);
 
-% subplot(2,1,1)
-% rlocus(G2)
-% hold on;
-% sgrid(zeta,wn);
-% plot([-14.7 -14.7],[-14.997 14.997],'r*','LineWidth',1.5)
-% title('PD Controller Root Locus')
-% xlabel('Real Axis')
-% ylabel('Imaginary Axis')
-% 
-% subplot(2,1,2)
+subplot(2,1,1)
+rlocus(G2)
+hold on;
+sgrid(zeta,wn);
+plot([-14.7 -14.7],[-14.997 14.997],'r*','LineWidth',1.5)
+title('PD Controller Root Locus')
+xlabel('Real Axis')
+ylabel('Imaginary Axis')
+
+subplot(2,1,2)
 [y,t_out]=step(T,t);
 plot(t_out,y,'Linewidth',1.1)
 title('PD Step Response')

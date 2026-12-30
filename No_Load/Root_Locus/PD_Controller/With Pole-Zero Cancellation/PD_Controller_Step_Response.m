@@ -27,7 +27,7 @@ s=tf('s');
 % if Kp/Kd = 2.0025 --> ...
 % ... L = (2*Kd*(s+2.0025))/(s+2.0025)*(s+9.9975)
 % --> L = (2*Kd)/(s+9.9975)
-% T = (G*C_Pi)/(1+G*C_Pi) --> (2*Kd)/(s + 9.9975+2*Kd)
+% T = (G*C_PD)/(1+G*C_PD) --> (2*Kd)/(s + 9.9975+2*Kd)
     
 % ess for step input and type 0 system --> ess = 1/(1+K_pos)
 % K_pos = lim (s->0) G*H

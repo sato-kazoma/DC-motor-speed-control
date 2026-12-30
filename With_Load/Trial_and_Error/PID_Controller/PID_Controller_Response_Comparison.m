@@ -1,5 +1,5 @@
 clear;clc;
-%============PD Controller============%
+%============PID Controller============%
 % the motor is loaded
 
 % DC motor parameter:

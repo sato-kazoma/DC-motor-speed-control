@@ -12,10 +12,10 @@ Gl=-(L*s+R)/(L*J*s^2 + (R*J+L*B)*s + (R*B+Kt*Ke))
 
 l=(zeros(size(t)));
 l(t >= 2) = 0.012;
-v=ones(size(t));
+v=10.01*ones(size(t));
 
-[yv,~]=lsim(Gv,v,t)
-[yl,~]=lsim(Gl,l,t)
+[yv,~]=lsim(Gv,v,t);
+[yl,~]=lsim(Gl,l,t);
 y=yv+yl;
 
 figure;

@@ -28,13 +28,18 @@ y2 = y(idx2);
 y_initial2 = y2(1);
 y_final2 = y2(end);
 
-info2 = stepinfo(y2,t2,y_final2);
+dip = y_initial2 - min(y2);          % max speed drop
+k = find(abs(y2-1) > 0.02, 1, 'last');
 ess2 = abs(1-y_final2)*100;
-load_deviation = abs(y_final2-y_initial2);
 
 fprintf('\n===== After Load Application =====\n');
-disp(info2);
-
-fprintf('Final Value = %.4f\n',y_final2);
-fprintf('Steady-State Error = %.4f %%\n',ess2);
-fprintf('Speed Change Due to Load = %.4f rad/s\n',load_deviation);
+fprintf('Max Speed Drop = %.4f rad/s\n', dip);
+fprintf('Final Value = %.4f\n', y_final2);
+fprintf('Steady-State Error = %.4f %%\n', ess2);
+if isempty(k)
+    fprintf('Speed stayed within 2%% band\n');
+elseif k < numel(t2)
+    fprintf('Recovery Time = %.3f s\n', t2(k+1));
+else
+    fprintf('Did not recover within 2%%\n');
+end

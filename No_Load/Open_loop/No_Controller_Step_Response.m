@@ -10,7 +10,7 @@ den=[L*J (R*J+L*B) (R*B+Kt*Ke)];
 G=tf(num,den)
 t=0:0.01:5;
 
-step(G,t);
+step(10.01*G,t);
 grid on;
 title('Open-loop step Response');
 xlabel('Time');
